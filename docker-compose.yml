@@ -1,0 +1,14 @@
+services:
+  agentum:
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      - ANTHROPIC_API_KEY=${ANTHROPIC_API_KEY:-}
+      - OPENAI_API_KEY=${OPENAI_API_KEY:-}
+    volumes:
+      - agentum-data:/home/agentum/data
+    restart: unless-stopped
+
+volumes:
+  agentum-data:
